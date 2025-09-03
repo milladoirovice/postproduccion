@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostPro Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Librerías Externas -->
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="main-title">PostPro Planner</h1>
+            <!-- BARRA DE HERRAMIENTAS -->
+            <div class="toolbar">
+                <button id="new-doc-btn">Nuevo</button>
+                <button id="save-btn">Guardar</button>
+                <button id="load-btn">Cargar</button>
+                <button id="print-btn" disabled>Imprimir Reporte</button>
+                <input type="file" id="file-loader" accept=".json" style="display: none;">
+            </div>
+        </header>
+        <main class="main-layout">
+            <div class="sidebar">
+                <div class="projects-section">
+                    <h2>Proyectos</h2>
+                    <form id="project-form">
+                        <input type="text" id="project-name" placeholder="Nombre de la Serie/Programa" required>
+                        <button type="submit">Crear Proyecto</button>
+                    </form>
+                    <div id="projects-list"></div>
+                </div>
+                <div class="episodes-section">
+                    <h2>Episodios</h2>
+                    <form id="episode-form" class="hidden">
+                        <input type="text" id="episode-name" placeholder="Nombre del Episodio" required>
+                        <button type="submit">Añadir Episodio</button>
+                    </form>
+                    <div id="episodes-list"></div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div id="welcome-message">
+                    <p>Selecciona un proyecto y un episodio para comenzar.</p>
+                </div>
+                <div id="dashboard" class="hidden">
+                    <div class="phases-section">
+                        <h2>Fases de Postproducción</h2>
+                        <div id="progress-module">
+                            <span id="progress-bar-text">0% Completado</span>
+                            <div class="progress-bar-container">
+                                <div id="progress-bar-fill"></div>
+                            </div>
+                        </div>
+                        <div id="phases-container"></div>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="chart-container">
+                            <h3>Desglose de Estados</h3>
+                            <canvas id="progress-chart"></canvas>
+                        </div>
+                        <div id="calendar-container">
+                            <div id='calendar'></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

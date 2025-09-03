@@ -1,0 +1,56 @@
+:root {
+    --color-no: #e74c3c;
+    --color-wip: #f39c12;
+    --color-ok: #2ecc71;
+    --color-progress: #3498db;
+}
+
+/* --- ESTRUCTURA GENERAL Y BARRA DE HERRAMIENTAS --- */
+html, body { height: 100%; margin: 0; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f4f7f9; }
+.container { display: flex; flex-direction: column; height: 100vh; background-color: #fff; }
+header { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 2px solid #e0e0e0; }
+.main-title { margin: 0; }
+.toolbar { display: flex; gap: 10px; }
+.toolbar button { background-color: #6c757d; font-size: 14px; padding: 8px 12px; }
+.toolbar button:hover { background-color: #5a6268; }
+.toolbar button:disabled { background-color: #adb5bd; cursor: not-allowed; }
+.main-layout { flex-grow: 1; display: flex; overflow: hidden; }
+.sidebar { width: 300px; flex-shrink: 0; overflow-y: auto; padding: 20px; border-right: 1px solid #e0e0e0; }
+.content { flex-grow: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 20px; }
+#dashboard { display: flex; flex-direction: column; flex-grow: 1; min-height: 0; }
+
+/* --- MÓDULO DE PROGRESO --- */
+#progress-module { margin-bottom: 25px; }
+#progress-bar-text { display: block; text-align: center; font-weight: bold; color: #333; margin-bottom: 8px; }
+.progress-bar-container { width: 100%; background-color: #e9ecef; border-radius: 8px; height: 20px; overflow: hidden; }
+#progress-bar-fill { height: 100%; width: 0%; background-color: var(--color-progress); border-radius: 8px; transition: width 0.4s ease-in-out; }
+
+/* --- SECCIONES Y CUADRÍCULA --- */
+.phases-section { flex-shrink: 0; margin-bottom: 20px; }
+#phases-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.analytics-grid { flex-grow: 1; display: grid; grid-template-columns: 350px 1fr; gap: 20px; min-height: 500px; }
+.chart-container { position: relative; min-height: 0; }
+#calendar-container { display: flex; min-height: 0; }
+#calendar { flex-grow: 1; }
+
+/* --- TARJETA DE FASE --- */
+.phase-card { background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+.phase-card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.phase-card-header h3 { margin: 0; color: #0056b3; }
+.phase-color-picker { width: 30px; height: 30px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; padding: 0; background: none; }
+.phase-planning { display: flex; gap: 10px; align-items: center; }
+.phase-planning label { font-size: 0.9em; color: #555; width: 70px; }
+
+/* --- OTROS ESTILOS --- */
+.status-select { width: 100%; padding: 10px; border-radius: 4px; border: 2px solid; font-weight: bold; color: white; text-align: center; appearance: none; -webkit-appearance: none; }
+.status-NO { background-color: var(--color-no); border-color: var(--color-no); }
+.status-WIP { background-color: var(--color-wip); border-color: var(--color-wip); }
+.status-OK { background-color: var(--color-ok); border-color: var(--color-ok); }
+form { margin-bottom: 20px; display: flex; gap: 10px; }
+input[type="text"], input[type="date"], input[type="number"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+button { padding: 10px 15px; border: none; background-color: #007bff; color: white; border-radius: 4px; cursor: pointer; }
+.project-item, .episode-item { background-color: #f9f9f9; padding: 15px; border: 1px solid #e0e0e0; border-radius: 4px; margin-bottom: 10px; cursor: pointer; transition: background-color 0.2s; }
+.project-item:hover, .episode-item:hover { background-color: #eef; }
+.project-item.selected, .episode-item.selected { background-color: #e7f3ff; border-left: 5px solid #007bff; font-weight: bold; padding-left: 10px; }
+.hidden { display: none; }
+#welcome-message { text-align: center; padding: 50px; color: #777; font-size: 1.2em; }
